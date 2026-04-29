@@ -10,260 +10,8 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<link rel="stylesheet" href="<?php echo base_url('assets/css/style.css'); ?>">
 
-<style>
-body{
-    font-family:'Poppins',sans-serif;
-    background:#0f172a;
-    color:#fff;
-}
-
-.navbar{
-    background:linear-gradient(90deg,#6366f1,#9333ea);
-}
-
-.hero{
-    height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:linear-gradient(135deg,#1e293b,#020617);
-}
-
-.hero-container{
-    display:flex;
-    align-items:center;
-    gap:50px;
-    flex-wrap:wrap;
-    justify-content:center;
-}
-
-.profile-img{
-    width:220px;
-    height:220px;
-    border-radius:50%;
-    object-fit:cover;
-    border:5px solid #6366f1;
-    box-shadow:0 0 30px rgba(99,102,241,0.6);
-}
-
-.hero-text h1{
-    font-size:3rem;
-    font-weight:700;
-}
-
-.hero-text p{
-    opacity:0.8;
-}
-
-.btn-custom{
-    background:linear-gradient(90deg,#6366f1,#9333ea);
-    border:none;
-    padding:10px 25px;
-    border-radius:30px;
-    color:#fff;
-}
-
-.section{padding:80px 0}
-
-.card{
-    background:rgba(255,255,255,0.05);
-    border:none;
-    border-radius:15px;
-    backdrop-filter:blur(10px);
-    color:#fff;
-}
-
-.card:hover{transform:translateY(-10px);transition:.3s}
-
-.section-light{background:#f8f9fa;color:#000}
-
-.timeline{border-left:3px solid #6366f1;padding-left:20px}
-.timeline-item{margin-bottom:30px}
-
-.skill-bar{background:#1e293b;border-radius:10px}
-.skill-fill{height:10px;background:linear-gradient(90deg,#6366f1,#9333ea)}
-
-.glass-footer{
-    position: relative;
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(15px);
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding: 50px 0;
-    margin-top: 80px;
-    overflow: hidden;
-}
-
-/* Gradient glow animation */
-.glass-footer::before{
-    content:'';
-    position:absolute;
-    width:300%;
-    height:300%;
-    top:-100%;
-    left:-100%;
-    background: radial-gradient(circle, #6366f1, #9333ea, transparent);
-    animation: rotateGlow 10s linear infinite;
-    opacity:0.15;
-}
-
-@keyframes rotateGlow{
-    0%{ transform: rotate(0deg); }
-    100%{ transform: rotate(360deg); }
-}
-
-/* Content on top of glow */
-.glass-footer .container{
-    position: relative;
-    z-index: 2;
-}
-
-/* Title */
-.footer-title{
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 20px;
-}
-
-/* Social icons */
-.social-icons a{
-    display: inline-block;
-    margin: 0 12px;
-    font-size: 22px;
-    color: #fff;
-    transition: all 0.4s ease;
-}
-
-/* Hover animation */
-.social-icons a:hover{
-    transform: translateY(-8px) scale(1.2);
-    color: #9333ea;
-    text-shadow: 0 0 15px #9333ea;
-}
-
-/* Bottom text */
-.footer-text{
-    opacity: 0.7;
-    font-size: 14px;
-}
-
-/* Education Glass Card */
-.edu-card{
-    background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(147,51,234,0.25));
-    border: 1px solid rgba(255,255,255,0.1);
-    backdrop-filter: blur(12px);
-    border-radius: 16px;
-    color: #fff;
-    transition: all 0.4s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-/* Glow animation */
-.edu-card::before{
-    content:'';
-    position:absolute;
-    width:200%;
-    height:200%;
-    top:-50%;
-    left:-50%;
-    background: radial-gradient(circle, #6366f1, transparent, #9333ea);
-    opacity:0.15;
-    transition: 0.6s;
-}
-
-/* Hover effect */
-.edu-card:hover{
-    transform: translateY(-10px) scale(1.03);
-    box-shadow: 0 20px 40px rgba(147,51,234,0.35);
-}
-
-.edu-card:hover::before{
-    transform: rotate(180deg);
-}
-
-/* Institute text */
-.edu-institute{
-    opacity: 0.85;
-    margin-top: 10px;
-    color: #333;
-}
-
-/* Year badge */
-.edu-year{
-    background: linear-gradient(90deg,#6366f1,#9333ea);
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    color: #fff;
-}
-
-.degree{
-	color: #6366f1;
-}
-
-.project-card{
-    background: linear-gradient(135deg, rgba(56,189,248,0.25), rgba(14,165,233,0.25));
-    border: 1px solid rgba(255,255,255,0.1);
-    backdrop-filter: blur(12px);
-    border-radius: 16px;
-    color: #fff;
-    transition: all 0.4s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-/* Glow effect */
-.project-card::before{
-    content:'';
-    position:absolute;
-    width:200%;
-    height:200%;
-    top:-50%;
-    left:-50%;
-    background: radial-gradient(circle, #38bdf8, transparent, #0ea5e9);
-    opacity:0.15;
-    transition: 0.6s;
-}
-
-/* Hover */
-.project-card:hover{
-    transform: translateY(-10px) scale(1.03);
-    box-shadow: 0 20px 40px rgba(14,165,233,0.35);
-}
-
-.project-card:hover::before{
-    transform: rotate(180deg);
-}
-
-/* Title */
-.project-title{
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-/* Description */
-.project-desc{
-    opacity: 0.85;
-    font-size: 14px;
-}
-
-/* Button */
-.project-btn{
-    display: inline-block;
-    margin-top: 10px;
-    color: #38bdf8;
-    text-decoration: none;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.project-btn:hover{
-    color: #0ea5e9;
-    text-decoration: underline;
-}
-
-</style>
 </head>
 <body>
 
@@ -364,9 +112,7 @@ body{
 
         <h5 class="project-title"><?php echo $p->title; ?></h5>
         <p class="project-desc"><?php echo $p->description; ?></p>
-
-        <!-- <a href="#" class="project-btn">View Project →</a> -->
-
+        
     </div>
 </div>
 <?php } ?>
@@ -380,9 +126,12 @@ body{
 <div class="container">
 <h2>Contact</h2>
 <form id="contactForm" class="mt-4" style="max-width:500px;margin:auto">
-<input type="text" name="name" class="form-control mb-3" placeholder="Your Name">
-<input type="email" name="email" class="form-control mb-3" placeholder="Your Email">
-<textarea name="message" class="form-control mb-3"></textarea>
+<input type="text" id="name" name="name" class="form-control mb-3" placeholder="Your Name">
+<span id="name_error" style="color:red"></span>
+<input type="email" id="email" name="email" class="form-control mb-3" placeholder="Your Email">
+<span id="email_error" style="color:red"></span>
+<textarea name="message" id="message" class="form-control mb-3" placeholder="Write a Message"></textarea>
+<span id="message_error" style="color:red"></span>
 <button class="btn btn-custom w-100">Send</button>
 </form>
 </div>
@@ -394,8 +143,8 @@ body{
         <h5 class="footer-title">Let's Connect</h5>
 
         <div class="social-icons">
-            <a href="https://instagram.com/yourusername" target="_blank">
-                <i class="fab fa-instagram"></i>
+            <a href="https://www.naukri.com/mnjuser/profile" target="_blank">
+                <i class="fas fa-briefcase"></i>
             </a>
             <a href="https://www.facebook.com/dharmananda.barik.965" target="_blank">
                 <i class="fab fa-facebook"></i>
@@ -414,12 +163,59 @@ body{
 
     </div>
 </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 AOS.init();
+
 $('#contactForm').submit(function(e){
- e.preventDefault();
- alert('Message Sent');
+    e.preventDefault();
+
+    var name = $('#name').val();
+    var email = $('#email').val();
+    var message = $('#message').val();
+
+    // Clear previous errors
+    $("#name_error").html('');
+    $("#email_error").html('');
+    $("#message_error").html('');
+
+    if(name == '' || email == '' || message == ''){
+        
+        if(name == ''){
+            $("#name_error").html('This field is required');
+        }
+        if(email == ''){
+            $("#email_error").html('This field is required');
+        }
+        if(message == ''){
+            $("#message_error").html('This field is required');
+        }
+
+        return false;
+
+    } else {
+        $.ajax({
+            url: "<?php echo base_url('index.php/Portfolio/contact_submit'); ?>",  
+            type: "POST",
+            data: {
+                name: name,
+                email: email,
+                message: message
+            },
+            success: function(response){
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Message sent!',
+                    showConfirmButton: false,
+                    timer: 2000,
+                    timerProgressBar: true
+                });
+                $('#contactForm')[0].reset();
+            }
+        });
+    }
 });
 </script>
 
