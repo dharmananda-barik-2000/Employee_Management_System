@@ -21,6 +21,13 @@
 </div>
 </nav>
 
+<div id="loader">
+    <div class="glass-box">
+        <div class="spinner"></div>
+        <p class="loading-text">Sending...</p>
+    </div>
+</div>
+
 <!-- HERO WITH PHOTO -->
 <section class="hero">
 <div class="hero-container" data-aos="fade-up">
@@ -112,7 +119,6 @@
 
         <h5 class="project-title"><?php echo $p->title; ?></h5>
         <p class="project-desc"><?php echo $p->description; ?></p>
-        
     </div>
 </div>
 <?php } ?>
@@ -164,6 +170,7 @@
     </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 <script>
 AOS.init();
 
@@ -194,6 +201,7 @@ $('#contactForm').submit(function(e){
         return false;
 
     } else {
+
         $.ajax({
             url: "<?php echo base_url('index.php/Portfolio/contact_submit'); ?>",  
             type: "POST",
@@ -202,19 +210,42 @@ $('#contactForm').submit(function(e){
                 email: email,
                 message: message
             },
+
+            beforeSend: function(){
+                $('#loader').addClass('active');
+                $('button[type="submit"]').prop('disabled', true);
+            },
+
             success: function(response){
+                $('#loader').removeClass('active');
+
                 Swal.fire({
                     toast: true,
                     position: 'top-end',
                     icon: 'success',
                     title: 'Message sent!',
                     showConfirmButton: false,
-                    timer: 2000,
-                    timerProgressBar: true
+                    timer: 2000
                 });
+
                 $('#contactForm')[0].reset();
+            },
+
+            error: function(){
+                $('#loader').removeClass('active');
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Failed!',
+                    text: 'Something went wrong'
+                });
+            },
+
+            complete: function(){
+                $('button[type="submit"]').prop('disabled', false);
             }
         });
+
     }
 });
 </script>
