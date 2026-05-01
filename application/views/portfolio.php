@@ -203,7 +203,7 @@ $('#contactForm').submit(function(e){
     } else {
 
         $.ajax({
-            url: "<?php echo base_url('index.php/Portfolio/contact_submit'); ?>",  
+            url: "<?php echo base_url('Portfolio/contact_submit'); ?>",  
             type: "POST",
             data: {
                 name: name,
