@@ -39,9 +39,10 @@
 <p>PHP Developer | CodeIgniter | ERP Systems | REST APIs</p>
 <a href="#projects" class="btn btn-custom mt-3">View Projects</a>
 <a href="<?= base_url('assets/resume/Dharmananda_Barik_Resume.pdf'); ?>" 
-   class="btn btn-outline-light mt-2" download>
+   class="btn btn-outline-light mt-2 btn btn-custom mt-3" download>
    Download Resume
 </a>
+<a href="https://github.com/dharmananda-barik-2000" class="btn btn-custom mt-3">GitHub</a>
 </div>
 
 </div>
@@ -106,6 +107,30 @@
 
 </div>
 </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>🚀 Featured Project</h2>
+
+    <div class="card p-4">
+      <h4>Employee Management System</h4>
+
+      <p>
+        Built a complete admin dashboard using CodeIgniter with authentication,
+        employee management, and AJAX-based interactions.
+      </p>
+
+      <ul>
+        <li>✔ MVC Architecture (CodeIgniter)</li>
+        <li>✔ Secure Login System</li>
+        <li>✔ Dynamic Dashboard</li>
+        <li>✔ AJAX CRUD Operations</li>
+      </ul>
+
+      <a href="http://your-live-link.com" class="btn btn-success">View Live Project</a>
+    </div>
+  </div>
 </section>
 
 <section id="projects" class="section">
