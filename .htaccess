@@ -1,4 +1,10 @@
+<IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteBase /employee_management_system/
+
+RewriteCond %{REQUEST_URI} !^/index\.php
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ index.php/$1 [L]
+
+RewriteRule ^(.*)$ /employee_management_system/index.php/$1 [L]
+</IfModule>
