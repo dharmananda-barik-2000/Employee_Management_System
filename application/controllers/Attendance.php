@@ -28,12 +28,17 @@ class Attendance extends CI_Controller {
 
         $existing = $this->Attendance_model->get_today($emp_id, $date);
 
+    // India Timezone
+
+    date_default_timezone_set('Asia/Kolkata');
+    $date_hour = date('h:i:s A');
+   
         if(!$existing){
 
             $data = [
                 'emp_id' => $emp_id,
                 'date' => $date,
-                'check_in' => date('H:i:s'),
+                'check_in' => $date_hour,
                 'status' => 'PRESENT'
             ];
 
@@ -52,10 +57,14 @@ class Attendance extends CI_Controller {
         $date = date('Y-m-d');
 
         $record = $this->Attendance_model->get_today($emp_id, $date);
+        
+    // India Timezone
+         date_default_timezone_set('Asia/Kolkata');
+         $date_hour = date('h:i:s A');
 
         if($record){
 
-            $this->Attendance_model->punch_out($record->id, date('H:i:s'));
+            $this->Attendance_model->punch_out($record->id, $date_hour);
 
             echo json_encode(['status' => 'out']);
         }
