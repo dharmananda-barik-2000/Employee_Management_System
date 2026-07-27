@@ -3,9 +3,14 @@
 <h2>💰 Salary Management</h2>
 
 <div class="card p-3 mb-3">
-
+    
 <select id="emp_id" class="form-control">
 <option>Select Employee</option>
+   <?php foreach ($empl_id as $emp) { ?>
+        <option value="<?= $emp->id; ?>">
+            <?= $emp->name; ?>
+        </option>
+    <?php } ?>
 </select>
 
 <input type="month" id="month" class="form-control mt-2">

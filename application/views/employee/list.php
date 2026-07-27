@@ -2,7 +2,7 @@
 
 <h2>👥 Employee Management</h2>
 
-<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#empModal">
+<button class="btn btn-primary mb-3" onclick = validation_Modal(); data-bs-toggle="modal" data-bs-target="#empModal">
 ➕ Add Employee
 </button>
 
@@ -43,6 +43,7 @@
 </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 $(document).ready(function(){
 
@@ -94,8 +95,8 @@ $(document).ready(function(){
         var id = $('#id').val();
         var url = id ? "employee/update" : "employee/insert";
 
-        $.ajax({
-            url: "<?= base_url() ?>"+url,
+       $.ajax({
+            url: "<?= base_url() ?>" + url,
             type: "POST",
             dataType: "json",
             data: {
@@ -108,7 +109,26 @@ $(document).ready(function(){
             },
             success: function(res){
                 $('#empModal').modal('hide');
+                $('#empModal').find('input, textarea').val('');
                 loadTable();
+                if(id == ''){
+                        Swal.fire({
+                        icon: 'success',
+                        title: 'Success!',
+                        text: 'Employee saved successfully.',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }else{
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success!',
+                        text: 'Employee Update successfully.',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
+                }
+                
             }
         });
 
@@ -128,24 +148,49 @@ $(document).ready(function(){
     });
 
     // DELETE
-    $(document).on('click','.deleteBtn',function(){
+    $(document).on('click', '.deleteBtn', function () {
 
-        var id = $(this).data('id');
+            var id = $(this).data('id');
 
-        if(confirm('Delete employee?')){
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You Won't Be Able To Recover This Employee!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, Delete It!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
 
-            $.ajax({
-                url: "<?= base_url('employee/delete') ?>",
-                type: "POST",
-                data: {id:id},
-                success: function(){
-                    loadTable();
+                if (result.isConfirmed) {
+
+                    $.ajax({
+                        url: "<?= base_url('employee/delete') ?>",
+                        type: "POST",
+                        data: { id: id },
+                        success: function () {
+
+                            loadTable();
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Deleted!',
+                                text: 'Employee Has Been Deleted.',
+                                timer: 1500,
+                                showConfirmButton: false
+                            });
+                        }
+                    });
+
                 }
+
             });
 
-        }
-
-    });
+        });
 
 });
+function validation_Modal(){
+    $('#empModal').find('input, textarea').val('');
+}
 </script>

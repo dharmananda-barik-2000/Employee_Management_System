@@ -18,4 +18,8 @@ class Salary_model extends CI_Model {
         $this->db->like("date", $month); // YYYY-MM
         return $this->db->get()->result();
     }
+
+    public function get_employee_id(){
+        return $this->db->get('employees')->result();
+    }
 }

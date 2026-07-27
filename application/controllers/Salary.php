@@ -13,11 +13,11 @@ class Salary extends CI_Controller {
 
     // PAGE
     public function index() {
-         $data['role'] = $this->session->userdata('role');
-
+        $data['role'] = $this->session->userdata('role');
+        $employee['empl_id'] = $this->Salary_model->get_employee_id();
         $this->load->view('layouts/header');
         $this->load->view('layouts/sidebar',$data);
-        $this->load->view('salary/index');
+        $this->load->view('salary/index',$employee);
         $this->load->view('layouts/footer');
     }
 
