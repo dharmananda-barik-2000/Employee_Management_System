@@ -31,11 +31,30 @@
 
 <input type="hidden" id="id">
 
-<input type="text" id="emp_code" class="form-control mt-2" placeholder="Emp Code">
-<input type="text" id="name" class="form-control mt-2" placeholder="Name">
-<input type="text" id="department" class="form-control mt-2" placeholder="Department">
-<input type="number" id="salary" class="form-control mt-2" placeholder="Salary">
-<input type="date" id="join_date" class="form-control mt-2">
+<div class="mb-3">
+    <label for="emp_code" class="form-label">Employee Code</label>
+    <input type="text" id="emp_code" name="emp_code" class="form-control" placeholder="Enter Employee Code">
+</div>
+
+<div class="mb-3">
+    <label for="name" class="form-label">Employee Name</label>
+    <input type="text" id="name" name="name" class="form-control" placeholder="Enter Employee Name">
+</div>
+
+<div class="mb-3">
+    <label for="department" class="form-label">Department</label>
+    <input type="text" id="department" name="department" class="form-control" placeholder="Enter Department">
+</div>
+
+<div class="mb-3">
+    <label for="salary" class="form-label">Salary</label>
+    <input type="number" id="salary" name="salary" class="form-control" placeholder="Enter Salary">
+</div>
+
+<div class="mb-3">
+    <label for="join_date" class="form-label">Join Date</label>
+    <input type="date" id="join_date" name="join_date" class="form-control">
+</div>
 
 <button class="btn btn-success mt-3 w-100" id="saveBtn">Save</button>
 

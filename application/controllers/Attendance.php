@@ -24,6 +24,7 @@ class Attendance extends CI_Controller {
     public function punch_in() {
 
         $emp_id = $this->session->userdata('id');
+        $emp_name = $this->Attendance_model->get_emp_name($emp_id);
         $date = date('Y-m-d');
 
         $existing = $this->Attendance_model->get_today($emp_id, $date);
@@ -37,6 +38,7 @@ class Attendance extends CI_Controller {
 
             $data = [
                 'emp_id' => $emp_id,
+                'emp_name' => $emp_name['name'],
                 'date' => $date,
                 'check_in' => $date_hour,
                 'status' => 'PRESENT'

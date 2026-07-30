@@ -27,6 +27,7 @@
 </div>
 
 <script>
+
 $(document).ready(function(){
 
     loadAttendance();
@@ -40,7 +41,8 @@ $(document).ready(function(){
 
                 var rows = '';
                 $.each(data, function(i, item){
-
+                    
+                if(<?=  $emp_id = $this->session->userdata('id'); ?> == item.emp_id){
                     rows += `
                         <tr>
                             <td>${item.id}</td>
@@ -50,6 +52,7 @@ $(document).ready(function(){
                             <td>${item.status}</td>
                         </tr>
                     `;
+                }
                 });
 
                 $('#attTable tbody').html(rows);

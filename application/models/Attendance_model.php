@@ -21,4 +21,11 @@ class Attendance_model extends CI_Model {
     public function get_all() {
         return $this->db->get('attendance')->result();
     }
+
+    public function get_emp_name($emp_id){
+        $this->db->select('name');
+        $this->db->where('id',$emp_id);
+        $data = $this->db->get('users');
+        return $data->row_array();
+    }
 }

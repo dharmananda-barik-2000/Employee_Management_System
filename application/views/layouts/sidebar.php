@@ -5,11 +5,10 @@
 <hr>
 
 <a href="<?= base_url('dashboard') ?>">📊 Dashboard</a>
-
+<a href="<?= base_url('attendance') ?>">📅 Attendance</a>
 <?php if($role == 'admin'){ ?>
 
 <a href="<?= base_url('employee') ?>">👥 Employees</a>
-<a href="<?= base_url('attendance') ?>">📅 Attendance</a>
 <a href="<?= base_url('salary') ?>">💰 Salary</a>
 <a href="<?= base_url('notification') ?>">🔔 Notifications</a>
 
